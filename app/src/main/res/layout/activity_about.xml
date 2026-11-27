@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="22sp" android:textStyle="bold" android:text="@string/app_name" />
+        <TextView android:id="@+id/version"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="16sp" />
+        <TextView style="@style/Note"
+            android:text="Frees space and stops apps running in the background. No internet access, no ads, no tracking: nothing leaves the phone." />
+
+
+        <TextView android:id="@+id/latestTitle" style="@style/Heading" android:paddingTop="24dp" />
+        <TextView android:id="@+id/latest"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="15sp" android:lineSpacingExtra="4dp" />
+
+        <TextView style="@style/Heading" android:paddingTop="24dp" android:text="Earlier versions" />
+        <TextView android:id="@+id/earlier"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="14sp" android:lineSpacingExtra="3dp" />
+    </LinearLayout>
+</ScrollView>

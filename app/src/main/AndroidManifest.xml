@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Sideloaded, not on Play: needed to list every app for the tick list -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+    <!-- App check: last-used dates and app sizes (granted by the person in Usage access) -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <!-- Optional weekly reminder (off unless switched on in Options) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".AppsActivity"
+            android:exported="false"
+            android:label="Apps to block" />
+
+        <activity
+            android:name=".GuidedActivity"
+            android:exported="false"
+            android:label="Guided clean" />
+
+        <activity
+            android:name=".AppCheckActivity"
+            android:exported="false"
+            android:label="App check" />
+
+        <activity
+            android:name=".OptionsActivity"
+            android:exported="false"
+            android:label="Options" />
+
+        <activity
+            android:name=".PreinstalledActivity"
+            android:exported="false"
+            android:label="Preinstalled apps" />
+
+        <activity
+            android:name=".AboutActivity"
+            android:exported="false"
+            android:label="About" />
+
+        <activity
+            android:name=".GuideActivity"
+            android:exported="false"
+            android:label="Setup guide" />
+
+        <service
+            android:name=".AutoService"
+            android:exported="true"
+            android:label="Clean phone"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/auto_service" />
+        </service>
+
+        <!-- Quick Settings tile and home screen widget: off until switched on in Options -->
+        <service
+            android:name=".CleanTileService"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_sparkle"
+            android:label="Clean"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".CleanWidget"
+            android:enabled="false"
+            android:exported="false"
+            android:label="Clean">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_clean" />
+        </receiver>
+
+        <service
+            android:name=".ReminderJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+    </application>
+</manifest>

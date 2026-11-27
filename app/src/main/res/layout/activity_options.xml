@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <TextView style="@style/Heading" android:text="Cleaning" />
+
+        <Button android:id="@+id/apps"
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <TextView style="@style/Note"
+            android:text="Ticked apps are stopped on each clean and kept from running in the background." />
+
+        <Switch android:id="@+id/clearCaches"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingTop="16dp" android:textSize="16sp"
+            android:text="Clear app caches" />
+        <TextView style="@style/Note"
+            android:text="Frees storage. Apps reload pictures and data afterwards, so weekly is plenty." />
+
+        <Switch android:id="@+id/killBackground"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingTop="16dp" android:textSize="16sp"
+            android:text="Close background apps" />
+        <TextView style="@style/Note"
+            android:text="Frees RAM for a while; Android reopens what it needs." />
+
+        <TextView style="@style/Heading" android:paddingTop="28dp" android:text="Shortcuts and reminder" />
+
+        <Switch android:id="@+id/tile"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="16sp" android:text="Clean button in Quick Settings" />
+        <TextView style="@style/Note"
+            android:text="Adds a Clean tile to the panel you swipe down from the top. If it doesn't appear by itself, tap the pencil (edit) in that panel and drag Clean in." />
+
+        <Switch android:id="@+id/widget"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingTop="16dp" android:textSize="16sp" android:text="Clean widget on the home screen" />
+        <TextView style="@style/Note"
+            android:text="A Clean button for the home screen showing when you last cleaned. If the phone doesn't offer to place it, long-press the home screen → Widgets → Clean phone." />
+
+        <Switch android:id="@+id/reminder"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingTop="16dp" android:textSize="16sp" android:text="Weekly reminder" />
+        <TextView style="@style/Note"
+            android:text="A notification when the phone hasn't been cleaned for a week. Tap it to clean." />
+
+        <TextView style="@style/Heading" android:paddingTop="28dp" android:text="Speed (needs Shizuku)" />
+
+        <Switch android:id="@+id/fastAnim"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="16sp" android:text="Faster animations" />
+        <TextView style="@style/Note"
+            android:text="Opening apps and menus animates twice as fast, so the phone feels quicker. Off = normal speed." />
+
+        <Switch android:id="@+id/noScan"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingTop="16dp" android:textSize="16sp"
+            android:text="Stop background Wi-Fi and Bluetooth scanning" />
+        <TextView style="@style/Note"
+            android:text="Stops the phone searching for Wi-Fi networks and Bluetooth devices while they are switched off (only used to improve location). Saves battery and a little CPU." />
+
+        <Button android:id="@+id/preinstalled"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:text="Preinstalled apps" />
+        <TextView style="@style/Note"
+            android:text="Remove apps that came with the phone and normally can't be uninstalled, and put them back any time." />
+
+        <TextView style="@style/Heading" android:paddingTop="28dp" android:text="Shizuku" />
+        <TextView android:id="@+id/shizukuStatus"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="16sp" />
+        <TextView android:id="@+id/oldAndroid" style="@style/Note" android:visibility="gone" />
+        <TextView style="@style/Note"
+            android:text="Clean phone needs Shizuku to clear caches and stop apps. Install it, open it and start it with Wireless debugging (Shizuku shows the steps). Turn on its Start on boot option so you don't have to repeat this after a restart." />
+
+        <Button android:id="@+id/openShizuku"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="Open Shizuku" />
+        <Button android:id="@+id/playStore"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Download Shizuku (Play Store)" />
+        <Button android:id="@+id/github"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Download Shizuku (GitHub)" />
+
+        <Button android:id="@+id/bootSetup"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" />
+        <TextView style="@style/Note"
+            android:text="Gives Shizuku the permission it needs to restart itself after a reboot (normally done from a computer) and stops battery saving from closing it. Then switch on Start on boot in Shizuku's settings. It starts once the phone is on Wi-Fi." />
+
+        <TextView style="@style/Heading" android:paddingTop="28dp" android:text="Auto mode (without Shizuku)" />
+        <TextView android:id="@+id/autoStatus"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="16sp" />
+        <TextView style="@style/Note"
+            android:text="Without Shizuku, auto mode sets all the ticked apps to Restricted for you in one go, instead of one by one.\n1. Open Accessibility settings, find Clean phone (may be under Downloaded apps or Installed apps), switch it on and tap Allow.\n2. If the switch is greyed out or says Restricted setting: tap Allow restricted settings below, then ⋮ menu (top right) → Allow restricted settings, confirm, and do step 1 again." />
+        <Button android:id="@+id/autoOn"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="Open Accessibility settings" />
+        <Button android:id="@+id/allowRestricted"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Allow restricted settings (App info)" />
+
+        <TextView style="@style/Heading" android:paddingTop="28dp" android:text="Undo" />
+        <Button android:id="@+id/allowAll"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Allow all blocked apps again" />
+        <TextView style="@style/Note"
+            android:text="Removes every background block this app has set and empties the tick list. Use this before uninstalling Clean phone, as blocks stay after it's removed. Without Shizuku it walks you through each app instead." />
+    </LinearLayout>
+</ScrollView>

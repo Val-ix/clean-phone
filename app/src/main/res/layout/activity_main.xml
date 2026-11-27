@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <!-- Title with Options in the top corner -->
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:textSize="26sp" android:textStyle="bold" android:textColor="?android:attr/textColorPrimary" android:text="@string/app_name" />
+            <Button android:id="@+id/options"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:drawableStart="@drawable/ic_gear" android:drawablePadding="6dp"
+                android:textAllCaps="false" android:textSize="15sp" android:text="Options" />
+        </LinearLayout>
+
+        <!-- Status: Shizuku state, what's happening, the result of the last clean -->
+        <LinearLayout android:id="@+id/card"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:orientation="vertical" android:padding="16dp"
+            android:background="@drawable/card">
+            <TextView android:id="@+id/headline"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="18sp" android:textStyle="bold" android:textColor="?android:attr/textColorPrimary" android:paddingBottom="6dp" />
+            <TextView android:id="@+id/output"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="15sp" android:textColor="?android:attr/textColorPrimary" android:alpha="0.85" android:lineSpacingExtra="4dp"
+                android:textIsSelectable="true" />
+            <Button android:id="@+id/action"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:textAllCaps="false" android:visibility="gone" />
+            <Button android:id="@+id/action2"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textAllCaps="false" android:visibility="gone" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/clean"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:orientation="horizontal" android:gravity="center_vertical"
+            android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="22dp" android:paddingBottom="22dp"
+            android:background="@drawable/tile_primary" android:clickable="true" android:focusable="true">
+            <LinearLayout
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textSize="24sp" android:textStyle="bold" android:textColor="#FFFFFF" android:text="Clean" />
+                <View
+                    android:layout_width="40dp" android:layout_height="3dp" android:layout_marginTop="2dp"
+                    android:background="#00D084" />
+                <TextView android:id="@+id/cleanSub"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" android:textSize="14sp" android:textColor="#CCFFFFFF"
+                    android:text="Free up space and stop background apps" />
+            </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="32sp" android:textColor="#00D084" android:text="›" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/appCheck"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:orientation="horizontal" android:gravity="center_vertical"
+            android:padding="20dp"
+            android:background="@drawable/tile" android:clickable="true" android:focusable="true">
+            <LinearLayout
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textSize="19sp" android:textStyle="bold" android:textColor="?android:attr/textColorPrimary" android:text="App check" />
+                <TextView style="@style/Note" android:text="Apps you don't use, busy apps and big apps" />
+            </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="28sp" android:alpha="0.5" android:text="›" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/preinstalled"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:orientation="horizontal" android:gravity="center_vertical"
+            android:padding="20dp"
+            android:background="@drawable/tile" android:clickable="true" android:focusable="true">
+            <LinearLayout
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textSize="19sp" android:textStyle="bold" android:textColor="?android:attr/textColorPrimary" android:text="Preinstalled apps" />
+                <TextView style="@style/Note" android:text="Remove apps that came with the phone" />
+            </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="28sp" android:alpha="0.5" android:text="›" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:orientation="horizontal">
+            <Button android:id="@+id/guide"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:textAllCaps="false" android:text="Guide" />
+            <Button android:id="@+id/about"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:textAllCaps="false" android:text="About" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

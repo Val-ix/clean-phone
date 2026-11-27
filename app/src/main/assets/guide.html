@@ -1,0 +1,111 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clean phone setup guide</title>
+<style>
+:root{--bg:#fff;--fg:#1B2B40;--muted:#5B6673;--line:#DCE1E6;--accent:#00A36C}
+@media (prefers-color-scheme:dark){:root{--bg:#11161C;--fg:#E8EDF2;--muted:#9AA6B2;--line:#2A3540;--accent:#00D084}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.7rem;margin:0 0 4px} .date{color:var(--muted);margin:0 0 20px}
+h2{font-size:1.25rem;margin:32px 0 8px;padding-top:12px;border-top:2px solid var(--accent)}
+li{margin:4px 0} .wrap{overflow-x:auto}
+table{border-collapse:collapse;font-size:.9rem;min-width:600px} th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top} th{background:var(--line)}
+</style>
+<main>
+<h1>Clean phone setup guide</h1><p class="date">22 November 2026 · Clean phone 4.9.1</p>
+
+<h2>Which way your phone cleans</h2>
+<p>Clean phone works on any Android 8 or newer phone, but how much it can do by itself depends on what the phone allows. A rooted phone is the quickest: one tap and about 5 seconds, with no setup after the first time. Clean phone picks the best mode it can use automatically.</p>
+<div class="wrap"><table>
+<tr><th>Mode</th><th>Phone needs</th><th>One-off setup</th><th>Each clean</th><th>What it does</th></tr>
+<tr><td>Rooted</td><td>Root (e.g. Magisk) + Shizuku</td><td>About 2 minutes</td><td>One tap, about 5 seconds</td><td>Clears all app caches, closes background apps, stops and blocks the ticked apps</td></tr>
+<tr><td>Shizuku, not rooted</td><td>Android 11+, Wi-Fi</td><td>About 5 minutes (pair once)</td><td>One tap, about 5 seconds</td><td>Same as rooted</td></tr>
+<tr><td>Auto (Accessibility)</td><td>Nothing extra</td><td>About 2 minutes</td><td>Storage page only; ticked apps are done once, about 2 seconds each</td><td>Sets ticked apps to Restricted for you; you clear junk on the Storage page</td></tr>
+<tr><td>By hand (guided)</td><td>Nothing extra</td><td>None</td><td>Storage page only; ticked apps are done once, by you</td><td>You set each ticked app to Restricted in Settings, one visit each</td></tr>
+</table></div>
+<p>The first two are true one-tap cleans. The last two can't clear other apps' caches or close them, because Android doesn't let an ordinary app do that. What they do set, Restricted, stays on, so it only needs doing once per app.</p>
+
+<h2>Rooted phone: quickest</h2>
+<p>On a rooted phone, Shizuku starts with root by itself, so there's no pairing and nothing to redo after a restart. Clean phone then does the full clean in one tap. Rooting a phone just for this isn't worth it: it usually wipes the phone, can stop banking apps working, and is different for every model.</p>
+<ol><li>Install <b>Shizuku</b> from the Play Store.</li>
+<li>Open Shizuku and tap <b>Start</b> in the "Start (for rooted devices)" box. Allow it when the root app (e.g. Magisk) asks.</li>
+<li>In Shizuku's settings, switch on <b>Start on boot</b>.</li>
+<li>Install and open <b>Clean phone</b>. Tap Choose apps to block, tick the apps and tap <b>Save</b>.</li>
+<li>Tap <b>Allow</b> when Shizuku asks about Clean phone.</li></ol>
+<p>From then on, open Clean phone and tap <b>Clean</b>: it shows what it freed.</p>
+
+<h2>Not rooted: Shizuku with Wireless debugging</h2>
+<p>This gives the same one-tap clean as root, on Android 11 or newer, without a computer. It needs pairing once, on the phone itself, while on Wi-Fi.</p>
+<ol><li>Install <b>Shizuku</b> from the Play Store (or GitHub, via Clean phone → Options).</li>
+<li>Turn on Developer options: Settings → About phone → tap <b>Build number</b> 7 times (Xiaomi: <b>OS version</b>).</li>
+<li>Settings → Developer options → switch on <b>Wireless debugging</b>.</li>
+<li>In Shizuku, tap <b>Pairing</b>. Then in Wireless debugging tap <b>Pair device with pairing code</b> and type the code into Shizuku's notification.</li>
+<li>In Shizuku, tap <b>Start</b>.</li>
+<li>Open <b>Clean phone</b> and tap <b>Allow</b> on Shizuku's prompt; it then switches on Usage access itself. Tap <b>Choose apps to block</b>, tick the apps and tap <b>Save</b>.</li>
+<li>Clean phone → <b>Options</b> (top corner) → <b>Let Shizuku start on boot</b>, then switch on <b>Start on boot</b> in Shizuku's settings.</li></ol>
+<p>After a restart, Shizuku starts by itself once the phone is on Wi-Fi. On Xiaomi or Samsung, set Shizuku's battery to <b>No restrictions</b> and turn on <b>Autostart</b>, or the phone may close it (step 7 does this on Xiaomi).</p>
+<p><b>Android 8 to 10</b> (for example the Moto E7i Power): these have no Wireless debugging, so Shizuku can only be started from a computer with a USB cable, and again after every restart. Clean phone says so on these phones. Until it is started, use auto or guided mode.</p>
+<p><b>If Shizuku won't pair or start:</b></p>
+<ul><li><b>Pairing times out:</b> type the code within 3 minutes of tapping <b>Pairing</b> in Shizuku. On Android 15 and newer the pairing step is stopped after that. Open <b>Pair device with pairing code</b> first, then tap Pairing in Shizuku, so the code is ready.</li>
+<li><b>Shizuku stops a few seconds after Start:</b> the phone has switched Wireless debugging off by itself, which some phones do when they wrongly think the Wi-Fi has changed. Turn <b>Wireless debugging</b> back on and tap <b>Start</b> again.</li>
+<li><b>Still failing:</b> start it once from a computer with a USB cable. Shizuku's <b>Start by connecting to a computer</b> box shows the command. It then runs until the phone restarts.</li></ul>
+
+<h2>No Shizuku: auto mode</h2>
+<p>Auto mode sets every ticked app to Restricted for you, in about 2 seconds per app, using Android's Accessibility feature. It needs switching on once per phone, and each app only needs doing once. It reads the Settings screens in the phone's own language on Pixel-style and Xiaomi phones, and in English on Samsung; an app it can't do is left for you to do by hand.</p>
+<p>Clean phone shows these steps itself and waits up to 10 minutes while you do them:</p>
+<ol><li>Tap <b>Open Accessibility settings</b>.</li>
+<li>Find <b>Clean phone</b>. It may be under <b>Downloaded apps</b> (Xiaomi) or <b>Installed apps</b> (Samsung).</li>
+<li>Tap it, switch <b>Use Clean phone</b> on, and tap <b>Allow</b> or <b>OK</b> on the warning.</li>
+<li>If the switch is greyed out or says <b>Restricted setting</b> (Android 13 and newer, for apps not from the Play Store):
+<ol><li>Go back to Clean phone and tap <b>Allow restricted settings</b>.</li>
+<li>On the App info page, tap the <b>⋮</b> menu (top right) → <b>Allow restricted settings</b>, and confirm with your PIN or fingerprint.</li>
+<li>Do steps 1 to 3 again.</li></ol></li></ol>
+<p><b>Xiaomi, Redmi and POCO:</b> these phones have no <b>Allow restricted settings</b> option, so auto mode can't be switched on when Clean phone was installed from a downloaded file. Clean phone spots this, skips the auto step and goes straight to guided mode. Once Shizuku is running, opening <b>Options</b> lifts the block by itself.</p>
+<p>As soon as it's switched on, the phone returns to Clean phone. Tap <b>Start</b>: a navy screen shows progress while Settings is changed underneath. Tap <b>Stop</b> at any time to do the rest by hand.</p>
+<p>Clean phone has no internet access, so the Accessibility permission can't send anything off the phone.</p>
+
+<h2>By hand: guided mode</h2>
+<p>Guided mode needs no setup at all, and is what you get if you tap <b>Cancel, do them by hand</b>. The first time, Clean phone opens each ticked app's settings page in turn:</p>
+<ol><li>Tap <b>Open [app] settings</b>.</li>
+<li>Open <b>Battery</b> and choose <b>Restricted</b> (Xiaomi: <b>Power</b> → <b>Restrict background apps</b>).</li>
+<li>Press <b>Back</b>. Clean phone moves on to the next app. <b>Skip</b> leaves an app for next time.</li></ol>
+<p>The last step opens the phone's <b>Storage</b> page, where you can use its clean-up or free up space option. Later cleans go straight to that Storage step, unless you've ticked a new app.</p>
+
+<h2>App check</h2>
+<p>App check lists apps worth removing or blocking, worked out from the phone's own record of when each app was used. Open it with the <b>App check</b> button on Clean phone's main screen. It suggests; it never removes or blocks anything by itself.</p>
+<div class="wrap"><table>
+<tr><th>Section</th><th>Shows</th><th>Button</th></tr>
+<tr><td>Not used for a long time</td><td>Apps not opened for 60 days or more</td><td>Uninstall (Android asks to confirm)</td></tr>
+<tr><td>Busy in the background</td><td>Apps that ran an hour or more in the background this week, over 3 times longer than they were opened</td><td>Add to block list</td></tr>
+<tr><td>Big apps you rarely use</td><td>500 MB or more, not used for a month</td><td>Uninstall</td></tr>
+<tr><td>All other apps</td><td>Every other app you installed, biggest first (not a suggestion)</td><td>Uninstall</td></tr>
+</table></div>
+<p><b>Removing several at once:</b> every list except Busy in the background has a tick box next to each app. Tick the ones to go and tap <b>Remove N selected apps</b> at the bottom, then <b>Remove</b> to confirm. With Shizuku running they are all removed together; without it Android shows its uninstall question for each app in turn.</p>
+<p>Apps that sent a notification in the last 30 days, such as doorbells and alarms, are left out of the uninstall lists. It needs <b>Usage access</b>. With Shizuku it's switched on automatically (Clean phone asks Shizuku for permission first). Without Shizuku it's switched on by hand, and on Android 13 and newer it's a restricted setting for apps not from the Play Store:</p>
+<ol><li>Tap <b>Turn on Usage access</b>, switch on <b>Permit access to app usage data</b>, then press <b>Back</b>.</li>
+<li>If it says <b>Controlled by restricted setting</b> or the switch is greyed out: tap <b>Allow restricted settings</b>, then the <b>⋮</b> menu (top right) → <b>Allow restricted settings</b>, confirm with your PIN or fingerprint, and do step 1 again.</li></ol>
+<p>Allowing restricted settings once covers both Usage access and auto mode. Xiaomi phones have no such option: App check says so instead of showing the button, and works once Shizuku is running.</p>
+<p><b>Default apps are protected:</b> the phone's default phone, texts and home screen apps can't be ticked. Their row says so and has a <b>Change default</b> button; choose another default first, then remove it. (A caller-ID app such as Truecaller is often the default phone and texts app.)</p>
+<p><b>Banking, password and messaging apps</b> are marked ⚠ in the Remove question, as removing them can lose logins, codes or chats.</p>
+<p><b>Little usage history:</b> on a phone that was switched off for a long time, reset, or hardly used, almost every app looks unused. App check then shows a ⚠ warning at the top: only remove apps you know aren't needed.</p>
+
+<h2>Preinstalled apps (needs Shizuku)</h2>
+<p>Apps that came with the phone (Facebook services, maker apps, Google extras) normally can't be uninstalled. <b>Preinstalled apps</b> on the main screen (also in Options) lists them with tick boxes; <b>Remove N selected apps</b> takes them away for this phone's user only. They stay in the phone's system files, so the <b>Removed</b> list at the bottom has a <b>Restore</b> button for each, and a factory reset brings everything back.</p>
+<ul><li>Apps marked <b>Usually safe to remove</b> are known background or advert apps. Leave anything you don't recognise.</li>
+<li>Core parts of Android, the Play Store, Google services, the keyboard and the default phone, texts and home screen apps are never listed.</li>
+<li>Apps removed earlier by another tool or a computer also show in the Removed list and can be restored the same way.</li></ul>
+
+<h2>Speed switches (Options, needs Shizuku)</h2>
+<ul><li><b>Faster animations:</b> opening apps and menus animates twice as fast, so the phone feels quicker. Switch off for normal speed.</li>
+<li><b>Stop background Wi-Fi and Bluetooth scanning:</b> stops the phone searching for networks and devices while Wi-Fi and Bluetooth are off (only used to improve location). Saves battery and a little CPU.</li></ul>
+<p>While cleaning, the screen shows each step as it happens. Clearing caches can take a few minutes on older phones.</p>
+
+<h2>Installing, choosing apps and undoing</h2>
+<ul><li><b>Installing:</b> Clean phone isn't on the Play Store. Send the APK file (message, email or cloud link), tap it and allow your Files or messaging app to install unknown apps when asked. Google Play Protect may say App scan recommended: tap Scan app. On Xiaomi a Risky app warning may also appear: tap Scan, then Open once it passes.</li>
+<li><b>Home screen:</b> big buttons for <b>Clean</b>, <b>App check</b> and <b>Preinstalled apps</b>, with <b>Options</b> in the top corner and <b>Guide</b> and <b>About</b> at the bottom. Opening the app never cleans by itself; tap Clean when you want it. The box at the top shows when you last cleaned and what it freed, and whether Shizuku is running: if it isn't, it has an <b>Open Shizuku</b> button so you can tap Start, or tap Clean for a guided clean instead.</li>
+<li><b>Choosing apps:</b> until you've chosen, the home screen shows a <b>Choose apps to block</b> button. Choosing apps is optional, and nothing is ticked until you decide. Apps that ran in the background a lot on that phone this week are marked <b>Suggested</b>, with the hours measured. Suggestions need Usage access; the list shows a button for it if it's off. With Shizuku running, apps already blocked on the phone (for example after reinstalling Clean phone) are listed as Already blocked on this phone. The phone's own system apps are never suggested. Change the list any time under <b>Options</b> → <b>Apps to block</b>.</li>
+<li><b>What not to tick:</b> doorbell, alarm, security, messaging and banking apps. A restricted app can't send notifications until you open it.</li>
+<li><b>Options:</b> switches for clearing caches and closing background apps, the speed switches, Preinstalled apps, the Shizuku download and start-on-boot buttons, and the auto mode setup.</li>
+<li><b>Shortcuts and reminder (Options, all off until you switch them on):</b> <b>Clean button in Quick Settings</b> adds a Clean tile to the panel you swipe down from the top (if it doesn't appear, tap the pencil in that panel and drag Clean in). <b>Clean widget on the home screen</b> adds a Clean button showing the date of the last clean (if the phone doesn't offer to place it: long-press the home screen → Widgets → Clean phone). <b>Weekly reminder</b> sends a notification when the phone hasn't been cleaned for a week. Tapping any of them opens Clean phone and starts the clean; if Shizuku isn't running, the home screen says so instead.</li>
+<li><b>Guide</b> and <b>About</b>: the buttons at the bottom of the home screen. Guide shows this guide (it works without internet); About shows the version and what changed in each version.</li>
+<li><b>Undoing:</b> before uninstalling Clean phone, tap <b>Options</b> → <b>Allow all blocked apps again</b>. Blocks stay on after the app is removed otherwise. Without Shizuku, this walks through each app (automatically if auto mode is on).</li></ul>
+</main>

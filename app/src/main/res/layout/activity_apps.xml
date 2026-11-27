@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fitsSystemWindows="true" android:orientation="vertical" android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Apps to stop and block" android:textSize="22sp" android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingTop="6dp" android:paddingBottom="10dp" android:textSize="14sp"
+        android:text="Nothing is ticked until you choose. Apps marked Suggested ran in the background a lot on this phone this week. Ticked apps are stopped on each clean and can't run in the background, so they won't send notifications until you open them. Don't tick doorbell, alarm or messaging apps." />
+
+    <LinearLayout android:id="@+id/usageBanner"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingBottom="10dp" android:visibility="gone">
+        <TextView android:id="@+id/usageSteps"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="14sp" />
+        <Button android:id="@+id/usageOn"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Turn on Usage access" />
+        <Button android:id="@+id/allowRestricted"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Allow restricted settings" />
+    </LinearLayout>
+
+    <EditText android:id="@+id/search"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:hint="Search apps" android:inputType="text" android:singleLine="true" />
+
+    <ListView android:id="@+id/list"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="8dp">
+        <TextView android:id="@+id/count"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="16sp" />
+        <Button android:id="@+id/save"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Save" />
+    </LinearLayout>
+</LinearLayout>
