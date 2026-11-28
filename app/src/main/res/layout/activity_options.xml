@@ -92,18 +92,6 @@
         <TextView style="@style/Note"
             android:text="Gives Shizuku the permission it needs to restart itself after a reboot (normally done from a computer) and stops battery saving from closing it. Then switch on Start on boot in Shizuku's settings. It starts once the phone is on Wi-Fi." />
 
-        <TextView style="@style/Heading" android:paddingTop="28dp" android:text="Auto mode (without Shizuku)" />
-        <TextView android:id="@+id/autoStatus"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textSize="16sp" />
-        <TextView style="@style/Note"
-            android:text="Without Shizuku, auto mode sets all the ticked apps to Restricted for you in one go, instead of one by one.\n1. Open Accessibility settings, find Clean phone (may be under Downloaded apps or Installed apps), switch it on and tap Allow.\n2. If the switch is greyed out or says Restricted setting: tap Allow restricted settings below, then ⋮ menu (top right) → Allow restricted settings, confirm, and do step 1 again." />
-        <Button android:id="@+id/autoOn"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" android:text="Open Accessibility settings" />
-        <Button android:id="@+id/allowRestricted"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="Allow restricted settings (App info)" />
 
         <TextView style="@style/Heading" android:paddingTop="28dp" android:text="Undo" />
         <Button android:id="@+id/allowAll"

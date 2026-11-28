@@ -63,15 +63,6 @@ class OptionsActivity : Activity() {
         findViewById<Button>(R.id.github).setOnClickListener { ShizukuApp.openGitHub(this) }
         findViewById<Button>(R.id.allowAll).setOnClickListener { allowAll() }
         findViewById<Button>(R.id.bootSetup).setOnClickListener { setUpBoot() }
-        findViewById<Button>(R.id.autoOn).setOnClickListener {
-            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-        }
-        findViewById<Button>(R.id.allowRestricted).apply {
-            visibility = if (Restricted.canAllow(this@OptionsActivity)) View.VISIBLE else View.GONE
-            setOnClickListener {
-                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
-            }
-        }
     }
 
     private fun fastAnimations() =
@@ -167,16 +158,7 @@ class OptionsActivity : Activity() {
     override fun onResume() {
         super.onResume()
         findViewById<Button>(R.id.apps).text = "Apps to block (${Blocklist.ticked(this).size})"
-        val autoBlocked = !AutoService.isEnabled(this) && Restricted.deadEnd(this)
-        findViewById<TextView>(R.id.autoStatus).text = when {
-            AutoService.isEnabled(this) -> "On ✓"
-            autoBlocked -> "Not available: this phone blocks it for apps installed from a downloaded file. " +
-                "Guided clean still works, and with Shizuku it isn't needed."
-            else -> "Off"
-        }
-        findViewById<Button>(R.id.autoOn).visibility = if (autoBlocked) View.GONE else View.VISIBLE
-        findViewById<Button>(R.id.allowRestricted).visibility = if (Restricted.canAllow(this)) View.VISIBLE else View.GONE
-        // With Shizuku, lift the block quietly so Usage access and auto mode work
+        // With Shizuku, lift the block quietly so Usage access works
         if (shizukuReady() && Restricted.blocked(this)) Thread {
             UsageAccess.grantViaShizuku(this)
             if (!Restricted.blocked(this)) runOnUiThread { onResume() }

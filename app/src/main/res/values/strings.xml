@@ -1,5 +1,4 @@
 <resources>
     <string name="app_name">Clean phone</string>
-    <string name="auto_description">Lets Clean phone set the apps you ticked to Restricted in their battery settings, in one go. It only does anything after you tap Start in Clean phone, and Clean phone has no internet access.</string>
     <string name="widget_description">One tap to clean the phone</string>
 </resources>

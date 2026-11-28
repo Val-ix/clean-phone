@@ -20,10 +20,9 @@ import android.widget.TextView
  * sets its battery use to Restricted (that setting sticks, so later runs skip it), then the
  * system storage page.
  * MODE_UNBLOCK walks through apps to allow in the background again instead.
- * With auto mode (AutoService) on, an AUTO step first does all the app steps in one go.
  */
 class GuidedActivity : Activity() {
-    private enum class Kind { AUTO, STOP, UNBLOCK, STORAGE }
+    private enum class Kind { STOP, UNBLOCK, STORAGE }
     private class Step(val kind: Kind, val pkg: String? = null)
 
     private lateinit var steps: List<Step>
@@ -33,7 +32,7 @@ class GuidedActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_guided)
-        steps = buildSteps(withAuto = true)
+        steps = buildSteps()
         index = savedInstanceState?.getInt("index") ?: 0
         opened = savedInstanceState?.getBoolean("opened") ?: false
         findViewById<Button>(R.id.skip).setOnClickListener { next() }
@@ -43,17 +42,12 @@ class GuidedActivity : Activity() {
         render()
     }
 
-    private fun buildSteps(withAuto: Boolean): List<Step> {
-        val list = if (intent.getBooleanExtra(EXTRA_UNBLOCK_ALL, false)) {
+    private fun buildSteps(): List<Step> =
+        if (intent.getBooleanExtra(EXTRA_UNBLOCK_ALL, false)) {
             Guided.done(this).filter { installed(it) }.map { Step(Kind.UNBLOCK, it) }
         } else {
             buildCleanSteps()
         }
-        val appSteps = list.count { it.kind == Kind.STOP || it.kind == Kind.UNBLOCK }
-        // No point offering auto mode where the phone won't let it be switched on
-        val autoPossible = AutoService.instance != null || !Restricted.deadEnd(this)
-        return if (withAuto && appSteps > 0 && autoPossible) listOf(Step(Kind.AUTO)) + list else list
-    }
 
     private fun buildCleanSteps(): List<Step> {
         val ticked = Blocklist.ticked(this).filter { installed(it) }
@@ -82,32 +76,10 @@ class GuidedActivity : Activity() {
                 when (s.kind) {
                     Kind.STOP -> Guided.markDone(this, s.pkg!!)
                     Kind.UNBLOCK -> Guided.unmark(this, s.pkg!!)
-                    Kind.STORAGE, Kind.AUTO -> {}
+                    Kind.STORAGE -> {}
                 }
             }
             next()
-        } else if (steps.getOrNull(index)?.kind == Kind.AUTO) {
-            render() // back from turning auto mode on
-        }
-    }
-
-    /** Hand every app step to AutoService; whatever it couldn't do stays as a manual step. */
-    private fun runAuto() {
-        val svc = AutoService.instance ?: return render()
-        val jobs = steps.filter { it.kind == Kind.STOP || it.kind == Kind.UNBLOCK }
-            .map { AutoService.Job(it.pkg!!, it.kind == Kind.STOP) }
-        svc.run(jobs) { ok ->
-            for (j in jobs) if (j.pkg in ok) {
-                if (j.restrict) Guided.markDone(this, j.pkg) else Guided.unmark(this, j.pkg)
-            }
-            steps = buildSteps(withAuto = false)
-            index = 0
-            render()
-            val left = jobs.size - ok.size
-            findViewById<TextView>(R.id.progress).text =
-                "Done ${ok.size} of ${jobs.size} automatically" + if (left > 0) ". $left left to do by hand below" else ""
-            svc.startActivity(Intent(svc, GuidedActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
         }
     }
 
@@ -143,41 +115,6 @@ class GuidedActivity : Activity() {
         extra.visibility = View.GONE
         go.setOnClickListener { opened = true; open(step) }
         when (step.kind) {
-            Kind.AUTO -> {
-                val n = steps.count { it.kind == Kind.STOP || it.kind == Kind.UNBLOCK }
-                icon.visibility = View.GONE
-                progress.text = ""
-                skip.text = "Cancel, do them by hand"
-                if (AutoService.instance != null) {
-                    title.text = "Do all $n apps in one go"
-                    body.text = "Clean phone sets each app's battery use to Restricted for you, " +
-                        "in about ${n * 2} seconds. This only needs doing once per app.\n\n" +
-                        "You can tap Stop at any time and do the rest by hand."
-                    go.text = "Start"
-                    go.setOnClickListener { runAuto() }
-                } else {
-                    title.text = "Do all $n apps in one go?"
-                    body.text = "Turn on auto mode once (it takes a couple of minutes) and Clean phone sets every app for you. " +
-                        "Take your time: when it's switched on, you're brought back here automatically.\n\n" +
-                        "1. Tap Open Accessibility settings below.\n" +
-                        "2. Find Clean phone. It may be under Downloaded apps (Xiaomi) or Installed apps (Samsung).\n" +
-                        "3. Tap it, switch Use Clean phone on, then tap Allow or OK on the warning.\n\n" +
-                        "If the switch is greyed out or you see \"Restricted setting\":\n" +
-                        "a. Come back here and tap Allow restricted settings.\n" +
-                        "b. On the App info page, tap the ⋮ menu (top right) → Allow restricted settings, and confirm with your PIN or fingerprint.\n" +
-                        "c. Go back to step 1.\n\n" +
-                        "Changed your mind? Tap Cancel to do the apps by hand."
-                    go.text = "Open Accessibility settings"
-                    go.setOnClickListener {
-                        AutoService.setupStartedAt = System.currentTimeMillis()
-                        startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-                    }
-                    if (Restricted.canAllow(this)) {
-                        extra.visibility = View.VISIBLE
-                        extra.text = "Allow restricted settings"
-                    }
-                }
-            }
             Kind.STOP -> {
                 icon.visibility = View.VISIBLE
                 icon.setImageDrawable(packageManager.getApplicationIcon(step.pkg!!))
@@ -206,7 +143,6 @@ class GuidedActivity : Activity() {
 
     private fun open(step: Step) {
         val intent = when (step.kind) {
-            Kind.AUTO -> return
             Kind.STOP, Kind.UNBLOCK ->
                 Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${step.pkg}"))
             // ACTION_MANAGE_STORAGE pops an app chooser on some phones, so prefer the Storage page
