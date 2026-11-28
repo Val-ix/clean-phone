@@ -23,8 +23,9 @@ Android doesn't let an ordinary app clear other apps' caches or close them, so C
 |---|---|---|
 | Shizuku | [Shizuku](https://shizuku.rikka.app/) running (Android 11+ pairs over Wi-Fi, no PC needed) | One tap, about 5 seconds |
 | Rooted | Root + Shizuku | One tap, about 5 seconds |
-| Auto | Accessibility permission | Sets ticked apps to *Restricted* for you, once per app |
 | Guided | Nothing | Walks you through setting each ticked app to *Restricted* yourself, once per app |
+
+There is deliberately no Accessibility-based auto mode (removed in 5.5): banking apps such as HSBC refuse to run while a sideloaded app has an Accessibility service.
 
 The full setup guide, with steps for Xiaomi, Samsung and older phones, is built into the app (**Guide** on the home screen) and is in [`app/src/main/assets/guide.html`](app/src/main/assets/guide.html).
 
