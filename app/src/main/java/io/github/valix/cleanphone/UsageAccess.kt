@@ -41,7 +41,7 @@ object UsageAccess {
     /** With Shizuku running, switch it on without the Settings trip. Blocking; call off the UI thread. */
     fun grantViaShizuku(ctx: Context): Boolean {
         if (!Shizuku.pingBinder() || Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED) return false
-        // Also lifts the restricted-setting block, so auto mode can be switched on too
+        // Also lifts the restricted-setting block
         runCatching { ShizukuApp.runAsShell(
             "appops set ${ctx.packageName} GET_USAGE_STATS allow\n" +
             "appops set ${ctx.packageName} ACCESS_RESTRICTED_SETTINGS allow") }
@@ -50,15 +50,15 @@ object UsageAccess {
 }
 
 /**
- * Android 13+ blocks Usage access and Accessibility for apps installed from a downloaded file
+ * Android 13+ blocks Usage access for apps installed from a downloaded file
  * ("restricted settings") until the person allows them from App info's ⋮ menu. Store installs
  * aren't blocked. Xiaomi's App info has no such menu, so there it can't be lifted by hand.
  */
 object Restricted {
     fun blocked(ctx: Context): Boolean {
         if (Build.VERSION.SDK_INT < 33) return false
-        // Either of these switched on means the block has been lifted
-        if (UsageAccess.granted(ctx) || AutoService.isEnabled(ctx)) return false
+        // Usage access switched on means the block has been lifted
+        if (UsageAccess.granted(ctx)) return false
         // Apps can't read this op on some phones (SecurityException); then fall back below
         val mode = runCatching {
             ctx.getSystemService(AppOpsManager::class.java).unsafeCheckOpNoThrow(

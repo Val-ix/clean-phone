@@ -23,6 +23,9 @@ class AboutActivity : Activity() {
     companion object {
         /** Newest first. Add a line here with every version. */
         val CHANGES = listOf(
+            "5.5" to listOf(
+                "Auto mode removed: banking apps such as HSBC refuse to run while an app you installed yourself has Accessibility access. Use Shizuku, or the guided clean, instead",
+            ),
             "5.4" to listOf(
                 "Home screen shows when you last cleaned and what it freed",
                 "Options: a Clean button for Quick Settings and a Clean widget for the home screen (both off until you switch them on)",
