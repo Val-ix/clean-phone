@@ -68,6 +68,7 @@ class MainActivity : Activity() {
         refreshStatus()
         setUpViaShizuku()
         Reminder.ensure(this)
+        UpdateCheck.ensure(this)
         if (savedInstanceState == null) handleCleanIntent(intent)
     }
 

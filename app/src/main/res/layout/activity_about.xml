@@ -13,7 +13,7 @@
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:textSize="16sp" />
         <TextView style="@style/Note"
-            android:text="Frees space and stops apps running in the background. No ads, no tracking: nothing leaves the phone. It only goes online when you tap Check for updates." />
+            android:text="Frees space and stops apps running in the background. No ads, no tracking: nothing leaves the phone. It only goes online to ask GitHub for a new version." />
 
         <Button android:id="@+id/checkUpdates"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -24,6 +24,10 @@
         <Button android:id="@+id/download"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:visibility="gone" />
+        <Switch android:id="@+id/notifyUpdates"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:textSize="15sp"
+            android:text="Tell me about new versions (checks GitHub once a week)" />
 
 
         <TextView android:id="@+id/latestTitle" style="@style/Heading" android:paddingTop="24dp" />
