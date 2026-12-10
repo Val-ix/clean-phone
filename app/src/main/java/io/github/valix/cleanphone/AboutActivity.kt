@@ -12,6 +12,7 @@ class AboutActivity : Activity() {
         setContentView(R.layout.activity_about)
         val version = packageManager.getPackageInfo(packageName, 0).versionName
         findViewById<TextView>(R.id.version).text = "Version $version"
+        UpdateCheck.attach(this, findViewById(R.id.checkUpdates), findViewById(R.id.updateResult), findViewById(R.id.download))
         val (latest, items) = CHANGES.first()
         findViewById<TextView>(R.id.latestTitle).text = "What's new in $latest"
         findViewById<TextView>(R.id.latest).text = items.joinToString("\n") { "• $it" }
@@ -23,6 +24,9 @@ class AboutActivity : Activity() {
     companion object {
         /** Newest first. Add a line here with every version. */
         val CHANGES = listOf(
+            "5.6" to listOf(
+                "About: Check for updates asks GitHub for the newest version and offers a Download button. This is the only time the app goes online",
+            ),
             "5.5" to listOf(
                 "Auto mode removed: some banking apps refuse to run while an app you installed yourself has Accessibility access. Use Shizuku, or the guided clean, instead",
             ),

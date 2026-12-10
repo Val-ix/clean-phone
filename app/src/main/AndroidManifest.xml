@@ -12,6 +12,8 @@
     <!-- Optional weekly reminder (off unless switched on in Options) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Only used when Check for updates is tapped on the About page (one request to GitHub) -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="false"

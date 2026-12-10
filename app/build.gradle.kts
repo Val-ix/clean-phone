@@ -17,8 +17,8 @@ android {
         applicationId = "io.github.valix.cleanphone"
         minSdk = 26
         targetSdk = 35
-        versionCode = 28
-        versionName = "5.5"
+        versionCode = 29
+        versionName = "5.6"
     }
     buildFeatures {
         buildConfig = true

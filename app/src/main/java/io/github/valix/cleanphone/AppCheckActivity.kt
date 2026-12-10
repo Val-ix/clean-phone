@@ -93,7 +93,7 @@ class AppCheckActivity : Activity() {
     private fun showAccessSteps() {
         status.text = "App check reads the phone's own record of when each app was last used. " +
             "It needs Usage access, switched on once:\n\n" + UsageAccess.steps(this) +
-            "\n\nNothing leaves the phone: Clean phone has no internet access."
+            "\n\nNothing leaves the phone: App check works offline."
         if (UsageAccess.shizukuNeedsAllow()) Shizuku.requestPermission(3)
         findViewById<Button>(R.id.allowRestricted).apply {
             visibility = if (Restricted.canAllow(this@AppCheckActivity)) View.VISIBLE else View.GONE

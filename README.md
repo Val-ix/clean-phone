@@ -4,7 +4,7 @@ A simple Android app that frees up space and memory, and stops the apps you choo
 
 > **New:** Clean phone is brand new and still being tested, so expect a few rough edges. Bug reports, ideas and feedback are very welcome: please [open an issue](../../issues).
 
-No ads, no fake "boost" animations and no internet access: the app doesn't have the internet permission, so nothing leaves your phone.
+No ads, no fake "boost" animations and no tracking: nothing about your phone or your apps leaves it. The only time the app goes online is when you tap **Check for updates** on the About page, which asks GitHub for the newest release.
 
 ## What it does
 
